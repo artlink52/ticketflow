@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = [
+    "services/*",
+    "crates/*",
+]
+
+[workspace.dependencies]
+tokio = { version = "1.40", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+thiserror = "2.0"
+anyhow = "1.0"
+sqlx = { version = "0.9", features = ["runtime-tokio", "postgres", "uuid", "chrono", "derive", "macros", "migrate"] }
+async-trait = "0.1"
+testcontainers-modules = { version = "0.16.0", features = ["postgres"] }
+tonic = "0.12"
+tonic-types = "0.12"
+common = { path = "crates/common" }
+proto = { path = "crates/proto" }

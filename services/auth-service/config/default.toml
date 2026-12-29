@@ -1,0 +1,12 @@
+[server]
+address = "127.0.0.1:50051"
+
+[database]
+max_connections = 10
+acquire_timeout_secs = 5
+
+[password_hashing]
+max_concurrent = 4
+
+[logging]
+level = "info"

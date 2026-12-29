@@ -1,0 +1,27 @@
+[package]
+name = "auth-service"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+chrono = "0.4.46"
+email_address = "0.2"
+password-hash = { version = "0.5", features = ["std"] }
+argon2 = { version = "0.5.3", features = ["std"] }
+config = "0.15.27"
+dotenvy = "0.15"
+serde.workspace = true
+tokio.workspace = true
+thiserror.workspace = true
+sqlx.workspace = true
+async-trait.workspace = true
+common.workspace = true
+proto.workspace = true
+tonic.workspace = true
+tonic-types.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+testcontainers-modules.workspace = true
