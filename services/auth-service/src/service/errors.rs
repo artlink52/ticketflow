@@ -1,7 +1,9 @@
 use crate::domain::errors::{EmailError, NameError, PasswordError};
-use crate::repository::errors::RepositoryError;
 use common::BoxError;
 use thiserror::Error;
+
+mod repository;
+pub(crate) use repository::RepositoryError;
 
 #[derive(Error, Debug)]
 pub enum ValidationError {
@@ -78,6 +80,12 @@ pub enum AuthError {
     #[error("password hashing failed")]
     HashingFailed(#[from] PasswordHashError),
 
+    #[error("token issuance failed")]
+    TokenIssueFailed(#[from] TokenIssueError),
+
+    #[error("generate refresh token failed")]
+    RefreshTokenFailed(#[from] RefreshTokenError),
+
     #[error("internal error")]
     Internal(#[source] RepositoryError),
 }
@@ -89,7 +97,33 @@ impl From<RepositoryError> for AuthError {
             RepositoryError::DatabaseUnavailable(_) | RepositoryError::PoolTimeout(_) => {
                 Self::ServiceUnavailable(err)
             }
-            RepositoryError::InvalidData(_) | RepositoryError::Unexpected(_) => Self::Internal(err),
+            RepositoryError::InvalidData(_)
+            | RepositoryError::Unexpected(_)
+            | RepositoryError::SessionUserMismatch => Self::Internal(err),
         }
     }
+}
+
+#[derive(Error)]
+pub enum TokenIssueError {
+    #[error("failed to sign access token")]
+    SigningFailed(#[source] BoxError),
+
+    #[error("token issuance task failed")]
+    TaskFailed(#[source] BoxError),
+
+    #[error("invalid access token expiration")]
+    InvalidExpiration,
+}
+
+impl std::fmt::Debug for TokenIssueError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        std::fmt::Display::fmt(self, f)
+    }
+}
+
+#[derive(Debug, Error)]
+pub enum RefreshTokenError {
+    #[error("failed to generate refresh token")]
+    GenerationFailed(#[source] BoxError),
 }

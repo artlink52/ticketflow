@@ -4,7 +4,6 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-uuid = { version = "1.29.3", features = ["v4", "serde"] }
 chrono = "0.4.46"
 email_address = "0.2"
 password-hash = { version = "0.5", features = ["std"] }
@@ -22,6 +21,12 @@ tonic.workspace = true
 tonic-types.workspace = true
 anyhow.workspace = true
 tracing.workspace = true
+auth-core.workspace = true
+uuid.workspace = true
+jsonwebtoken.workspace = true
+getrandom.workspace = true
+sha2.workspace = true
+base64.workspace = true
 
 [dev-dependencies]
 testcontainers-modules.workspace = true

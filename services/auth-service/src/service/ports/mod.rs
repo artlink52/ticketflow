@@ -1,2 +1,2 @@
-pub mod password_hasher;
-pub mod user_repository;
+pub(crate) mod inbound;
+pub(crate) mod outbound;

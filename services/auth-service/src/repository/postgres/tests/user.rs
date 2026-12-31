@@ -1,11 +1,12 @@
-use crate::domain::user::{NewUser, UserRole};
+use crate::domain::user::NewUser;
 use crate::domain::value_objects::email::Email;
 use crate::domain::value_objects::password_hash::PasswordHash;
-use crate::repository::errors::RepositoryError;
 use crate::repository::postgres::tests::setup::TestContext;
 use crate::repository::postgres::user::PgUserRepository;
-use crate::service::ports::user_repository::UserRepository;
+use crate::service::errors::RepositoryError;
+use crate::service::ports::outbound::UserRepository;
 use anyhow::Context;
+use auth_core::{UserId, UserRole};
 use std::sync::Arc;
 use tokio::sync::Barrier;
 use tokio::task::JoinSet;
@@ -124,7 +125,7 @@ async fn find_user_by_id_not_found() -> anyhow::Result<()> {
     let user = make_user("user@example.com");
     pg_repo.create(&user).await?;
 
-    let found = pg_repo.find_by_id(Uuid::nil()).await?;
+    let found = pg_repo.find_by_id(UserId::from(Uuid::nil())).await?;
 
     assert!(found.is_none());
 
@@ -173,7 +174,7 @@ async fn concurrent_user_registration() -> anyhow::Result<()> {
     let saved = sqlx::query_as::<_, (Uuid, String)>("SELECT id, email FROM users")
         .fetch_all(&ctx.pool)
         .await?;
-    assert_eq!(saved, [(created_ids[0], EMAIL.to_owned())]);
+    assert_eq!(saved, [(created_ids[0].into_uuid(), EMAIL.to_owned())]);
     Ok(())
 }
 

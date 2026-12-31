@@ -1,18 +1,12 @@
 use crate::domain::value_objects::email::Email;
 use crate::domain::value_objects::name::{FirstName, LastName};
 use crate::domain::value_objects::password_hash::PasswordHash;
+use auth_core::{UserId, UserRole};
 use chrono::{DateTime, Utc};
-use uuid::Uuid;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum UserRole {
-    Customer,
-    Organizer,
-    Admin,
-}
 #[derive(Debug, Eq, PartialEq)]
 pub struct User {
-    id: Uuid,
+    id: UserId,
     email: Email,
     password_hash: PasswordHash,
     first_name: FirstName,
@@ -23,7 +17,7 @@ pub struct User {
 
 impl User {
     pub(crate) fn restore(
-        id: Uuid,
+        id: UserId,
         email: Email,
         password_hash: PasswordHash,
         first_name: FirstName,
@@ -42,7 +36,7 @@ impl User {
         }
     }
 
-    pub(crate) fn id(&self) -> Uuid {
+    pub(crate) fn id(&self) -> UserId {
         self.id
     }
 
@@ -68,7 +62,7 @@ impl User {
 }
 
 pub struct NewUser {
-    id: Uuid,
+    id: UserId,
     email: Email,
     password_hash: PasswordHash,
     first_name: FirstName,
@@ -84,7 +78,7 @@ impl NewUser {
         last_name: LastName,
     ) -> Self {
         Self {
-            id: Uuid::new_v4(),
+            id: UserId::generate(),
             email,
             password_hash,
             first_name,
@@ -93,7 +87,7 @@ impl NewUser {
         }
     }
 
-    pub(crate) fn id(&self) -> Uuid {
+    pub(crate) fn id(&self) -> UserId {
         self.id
     }
 

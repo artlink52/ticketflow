@@ -12,9 +12,10 @@ impl From<AuthError> for Status {
                 Status::unavailable("Service temporarily unavailable")
             }
 
-            AuthError::HashingFailed(_) | AuthError::Internal(_) => {
-                Status::internal("Internal server error")
-            }
+            AuthError::HashingFailed(_)
+            | AuthError::Internal(_)
+            | AuthError::TokenIssueFailed(_)
+            | AuthError::RefreshTokenFailed(_) => Status::internal("Internal server error"),
         }
     }
 }

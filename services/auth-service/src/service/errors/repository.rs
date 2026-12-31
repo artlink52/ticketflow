@@ -15,6 +15,9 @@ pub enum RepositoryError {
     #[error("invalid data retrieved from database")]
     InvalidData(#[source] BoxError),
 
+    #[error("initial session belongs to a different user")]
+    SessionUserMismatch,
+
     #[error("unexpected repository error")]
     Unexpected(#[source] BoxError),
 }

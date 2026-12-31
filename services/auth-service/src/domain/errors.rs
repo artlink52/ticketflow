@@ -42,3 +42,15 @@ pub enum NameError {
     #[error("name contains invalid characters")]
     InvalidCharacters,
 }
+
+#[derive(Debug, Error, PartialEq, Eq)]
+pub enum SessionPolicyError {
+    #[error("refresh ttl must be greater than zero")]
+    ZeroRefreshTtl,
+
+    #[error("absolute ttl must be greater than zero")]
+    ZeroAbsoluteTtl,
+
+    #[error("absolute ttl must be greater than or equal refresh ttl")]
+    AbsoluteTtlTooShort,
+}

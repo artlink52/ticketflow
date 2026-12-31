@@ -10,3 +10,13 @@ max_concurrent = 4
 
 [logging]
 level = "info"
+
+[jwt]
+issuer = "ticketflow-auth"
+audience = "ticketflow-api"
+access_token_ttl_secs = 900
+max_concurrent = 4
+
+[session]
+refresh_token_ttl_secs = 2592000
+absolute_ttl_secs = 7776000

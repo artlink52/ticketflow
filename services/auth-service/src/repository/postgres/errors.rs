@@ -1,4 +1,4 @@
-use crate::repository::errors::RepositoryError;
+use crate::service::errors::RepositoryError;
 
 impl From<sqlx::Error> for RepositoryError {
     fn from(error: sqlx::Error) -> Self {

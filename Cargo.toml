@@ -17,5 +17,11 @@ async-trait = "0.1"
 testcontainers-modules = { version = "0.16.0", features = ["postgres"] }
 tonic = "0.12"
 tonic-types = "0.12"
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+jsonwebtoken = { version = "12", features = ["aws_lc_rs"] }
+getrandom = "0.4"
+sha2 = "0.11"
+base64 = "0.23"
 common = { path = "crates/common" }
 proto = { path = "crates/proto" }
+auth-core = { path = "crates/auth-core" }
